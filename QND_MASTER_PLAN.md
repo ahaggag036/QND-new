@@ -232,6 +232,6 @@ A separate research session was conducted while the owner prepared source files 
 
 **Transcript fidelity:** the companion transcript preserves the user-visible messages and assistant replies available in the chat context, but is not a raw ChatGPT export. Hidden system/developer messages, tool payloads, intermediate tool outputs, and platform “Skipped” placeholders are not reproduced. Do not claim byte-for-byte capture of the entire platform conversation.
 
-**Repository preservation branch:** `qnd/continuity-2026-12-02-workspace-research`, based on `main`. The branch is intended for review; it has not been merged.
+**Repository preservation branch:** `qnd/continuity-2026-12-02-workspace-research`, based on `main`. Draft PR #5 is open against `main`: https://github.com/ahaggag036/QND-new/pull/5. It is unmerged; mergeability was false at PR creation and must be rechecked before any merge.
 
 **Exact next action:** continue from `docs/handover/2026-12-02-chat-handover.md`. Restore CORE-001 and CH-01..CH-12 verbatim from the original QND library before converting research hypotheses into requirements or architecture decisions. Then conduct a source-level comparative audit using one fixed workload.
