@@ -1,0 +1,116 @@
+name: Build patched Termux API APK
+
+on:
+  push:
+    branches:
+      - fix/termux-api-scalar-long
+    paths:
+      - .github/workflows/termux-api-patched-build.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout workflow repository
+        uses: actions/checkout@v4
+
+      - name: Checkout official Termux API source
+        uses: actions/checkout@v4
+        with:
+          repository: termux/termux-api
+          ref: master
+          path: termux-api
+
+      - name: Apply scalar long extra fix
+        working-directory: termux-api
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/src/main/java/com/termux/api/SocketListener.java")
+          s = p.read_text()
+          replacements = [
+              (
+                  '    private static final Pattern EXTRA_INT = Pattern.compile("--ei +([^ ]+) +(-?[0-9]+)");',
+                  '    private static final Pattern EXTRA_INT = Pattern.compile("--ei +([^ ]+) +(-?[0-9]+)");\\n    private static final Pattern EXTRA_LONG = Pattern.compile("--el +([^ ]+) +(-?[0-9]+)");'
+              ),
+              (
+                  '                                HashMap<String, Integer> intExtras = new HashMap<>();',
+                  '                                HashMap<String, Integer> intExtras = new HashMap<>();\\n                                HashMap<String, Long> longExtras = new HashMap<>();'
+              ),
+              (
+                  '                                m = EXTRA_FLOAT.matcher(cmdline);',
+                  '''                                m = EXTRA_LONG.matcher(cmdline);
+                                  while (m.find()) {
+                                      try {
+                                          longExtras.put(m.group(1), Long.parseLong(Objects.requireNonNull(m.group(2))));
+                                      }
+                                      catch (NumberFormatException e) {
+                                          String msg = "Invalid long extra: " + m.group(0) + "\\n";
+                                          Logger.logInfo(LOG_TAG, msg);
+                                          out.write(msg);
+                                          err = true;
+                                          break;
+                                      }
+                                  }
+                                  cmdline = m.replaceAll("");
+
+                                  m = EXTRA_FLOAT.matcher(cmdline);'''
+              ),
+              (
+                  '                                for (Map.Entry<String, Boolean> e : booleanExtras.entrySet()) {',
+                  '                                for (Map.Entry<String, Long> e : longExtras.entrySet()) {\\n                                    intent.putExtra(e.getKey(), e.getValue());\\n                                }\\n                                for (Map.Entry<String, Boolean> e : booleanExtras.entrySet()) {'
+              )
+          ]
+          for old, new in replacements:
+              if old not in s:
+                  raise SystemExit("Expected source anchor not found: " + old[:100])
+              s = s.replace(old, new, 1)
+          p.write_text(s)
+          print("Applied --el scalar long parsing and Intent.putExtra(long).")
+          PY
+          git diff --check
+          git diff -- app/src/main/java/com/termux/api/SocketListener.java
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK components
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build debug APK
+        working-directory: termux-api
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug
+
+      - name: Verify APK exists and inspect package
+        working-directory: termux-api
+        run: |
+          APK="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' -print -quit)"
+          test -n "$APK"
+          test -s "$APK"
+          echo "APK_PATH=$APK" >> "$GITHUB_ENV"
+          ls -lh "$APK"
+          sha256sum "$APK" | tee apk-sha256.txt
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | head -n 5
+
+      - name: Upload patched APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: termux-api-patched-debug-apk
+          path: |
+            termux-api/${{ env.APK_PATH }}
+            termux-api/apk-sha256.txt
+          if-no-files-found: error
+          retention-days: 14
