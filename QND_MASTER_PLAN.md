@@ -1,6 +1,6 @@
 # QND — Master Project Charter & Continuity Record
 
-**Document status:** Authoritative working baseline  
+**Document status:** Working continuity plan; product charter and architecture remain subject to explicit review  
 **Plan version:** 0.1  
 **Last reviewed:** 2026-12-02  
 **Repository:** https://github.com/ahaggag036/QND-new  
@@ -12,7 +12,7 @@
 
 ## 1. Product objective
 
-QND is intended to become a personal AI operating environment: one coherent system for personal/work information, projects, tasks, knowledge, files, AI assistance, agents, automation, and integrations.
+QND's current working product hypothesis is a governed cognitive-operational environment that helps authorized users complete declared knowledge/work tasks through traceable evidence, recommendations, controlled execution, and review. A personal AI workspace is one possible product expression, not yet a final product/category decision. The recovered CORE-001 charter remains a proposal pending owner review.
 
 QND must not become merely:
 - a chat interface,
@@ -77,19 +77,38 @@ The user has reported that they downloaded, installed, and opened the APK. Their
 
 Do not infer that all recent workflow runs succeeded. The run above is the specific verified successful run. Do not claim that a device/emulator test suite has passed unless such a test is actually run.
 
-### Existing Foundation and owner packages
+### Recovered archives and verified evidence
 
-The project conversation records uploads with these names:
-- `qnd_foundation_prototype_0.1.2.zip`
-- `QND_OWNER_ACCESS_0.1.3.zip`
-- `SHA256SUMS_QND_OWNER_ACCESS_0.1.3.txt`
-- `QND_OWNER_CREDENTIALS_0.1.3.txt`
+The upload commit `1c0a988e69b77653ed125ecf3566be2ed6736c78` added seven ZIP packages and supporting records. Their integrity and available checksum manifests have now been checked. The complete findings are in [`docs/QND_0.2_ARCHIVE_RECOVERY_ASSESSMENT.md`](docs/QND_0.2_ARCHIVE_RECOVERY_ASSESSMENT.md).
 
-Their contents have **not** been inspected as part of this master-plan review. Do not assume their internal structure, completeness, or compatibility. Before implementing a replacement Foundation, inspect the relevant archives, compare their code/schema/tests with this repository, and preserve reusable work. Never commit credentials, API keys, tokens, private keys, or credential-file contents to Git.
+Verified results:
+- Seven of seven ZIP archives passed integrity checks.
+- `qnd_foundation_prototype_0.1.2.zip`: outer SHA-256 matches its published manifest.
+- `QND_OWNER_ACCESS_0.1.3.zip`: 26/26 internal file hashes match.
+- `QND_OWNER_ACCESS_0.1.3_AIMLAPI_PATCH.zip`: 32/32 patch-manifest entries match.
+- `QND_MASTER_LIBRARY_v1.1_2026-11-26.zip`: 37/37 library-manifest entries match.
+- `NQD_UCS_v0.1_bootstrap.zip`: 3/3 payload hashes match.
+- `PAOOOO_WT_GATE1_BOOTSTRAP_0.1.zip`: 5/5 manifest entries match.
+- Source tests were independently rerun: Foundation 0.1.2 = 43 passed; Owner Access 0.1.3 = 61 passed; Owner Access plus AIMLAPI patch = 65 passed. `compileall` passed for all three trees.
 
-The repository was previously observed as public. Confirm visibility before adding any sensitive material. This document contains no credentials.
+### Project identity and legacy boundary
 
-## 4. Target architecture (proposed; not yet implemented)
+The recovered `QND_MASTER_LIBRARY_v1.1_2026-11-26` and `QND_RESEARCH_REGISTER_v0.1.md` are essential project-history and research inputs. The library explicitly separates the new QND track from legacy QND Foundation 0.1.x and from QCCE. It says legacy code may inform the new project only after independent technical review and a separately recorded decision.
+
+`CORE-001` is marked `RESEARCH / PROPOSAL — REVIEW REQUIRED`; it is not an approved product charter or implementation specification. Its proposed description is a governed cognitive-operational environment. ORG-001's self-organizing intelligence framing remains a research hypothesis, not a requirement that the first release use multi-agent orchestration.
+
+The following packages are separate tracks and must not be merged automatically:
+- `NQD_UCS_v0.1_bootstrap.zip` describes NQD-01 / NQD World continuity state, not QND Foundation.
+- `QCCE_Companion_Cognitive_Operating_Kit_v0.1.zip` belongs to the assistant-method development track.
+- `PAOOOO_WT_GATE1_BOOTSTRAP_0.1.zip` is a separate Paoooo gate bootstrap.
+
+### Security status — urgent
+
+`QND-new` is public. The tracked `QND_OWNER_CREDENTIALS_0.1.3.txt` is documented as a plaintext file containing Owner ID, Owner Access Secret, and Owner Recovery Secret. The public Owner Access ZIPs contain `QND_STATE/runtime-signing.key`, `QND_STATE/runtime.sqlite3`, and an unencrypted recovery bundle. Treat the corresponding credentials and signing key as compromised. Do not reuse the preinitialized owner state. Rotate/revoke credentials and keys, and remove sensitive material from public distribution; deleting current files alone does not remove them from Git history.
+
+No credential values, key bytes, SQLite state, or recovery bundle contents were copied into this plan or the safe source-review export.
+
+## 4. Target architecture (proposal only; no technology decision approved)
 
 The target is a layered, modular system:
 
@@ -118,64 +137,65 @@ Candidate technologies discussed: Kotlin/Jetpack Compose for Android; Python/Fas
 
 These are target capabilities, not claims about current functionality.
 
-## 6. Approved working roadmap
+## 6. Proposed working roadmap (pending charter and use-case review)
 
-### QND 0.2 — Foundation reconstruction and expansion (next milestone)
+### QND 0.2 — Charter, requirements, and foundation decision (next milestone)
 
-Purpose: turn the prototype into a maintainable, testable foundation without losing current user data.
+Purpose: convert the recovered conceptual/research record into an owner-reviewed, testable product boundary before selecting or copying implementation technology.
 
 Work:
-- inspect and inventory the existing Foundation/Owner archives before choosing what to reuse;
-- inspect the complete repository and current CI workflows;
-- define domain entities, IDs, relationships, validation rules, and migrations;
-- separate Android UI from application/domain/data layers;
-- replace ad hoc JSON-in-SharedPreferences persistence with a structured local database (Room/SQLite is the current candidate);
-- provide a safe, tested migration path for existing entities/tasks;
-- establish a Python Foundation only if archive inspection and the chosen client/server boundary justify it;
-- define API contracts before connecting remote components;
-- add unit, persistence, migration, and integration tests;
-- keep secrets out of source control and add configuration documentation.
+- review CORE-001 and the open decisions in QND Master Library v1.1;
+- select the first concrete use cases, primary user, deployment boundary, data classes, and maximum authority level;
+- keep proposal, recommendation, decision, authorization, and execution distinct;
+- define requirements and traceable acceptance tests, including CH-01..CH-12;
+- establish a simple baseline and independent evaluation protocol;
+- compare the Android prototype and legacy 0.1.x runtime against those requirements without assuming either is the new core;
+- write ADRs for domain model, persistence, API, execution boundary, and clients only after requirements are stable;
+- address public-repository secret exposure before using any Owner Access state.
 
 Acceptance criteria:
-- existing user records survive upgrade/migration;
-- create/read/update/delete works for core records;
-- relationships and validation are tested;
-- data survives app restarts;
-- export and backup/restore have tests;
-- CI builds the APK and runs automated tests;
-- architecture and API contracts are documented;
-- no credentials are committed.
+- CORE-001 is explicitly accepted, revised, or rejected by the project owner;
+- first use cases and non-goals are documented;
+- requirements trace to acceptance tests;
+- baseline test outcomes and evaluation thresholds are recorded before implementation;
+- legacy reuse decisions are component-specific and documented;
+- security remediation is recorded and no credentials or signing keys remain in public source control.
 
 ### QND 0.3 — Unified foundation and projects
+
 Projects, entities, tasks, notes, files, relationships, tags, priorities, due dates, activity history, search, and stable APIs. Android must use the same domain rules as any future client.
 
 ### QND 0.4 — AI workspace and memory
+
 In-app conversation; provider-neutral model adapter; context retrieval from QND data; project-scoped memory; structured plans and proposed actions; review before writing consequential changes.
 
 ### QND 0.5 — Agents and execution
+
 Tool registry; scoped permissions; agent orchestration; observable runs; logs, errors, cancellation, and approval gates. First prove one end-to-end agent workflow before multiplying agent types.
 
 ### QND 0.6 — Integrations and automation
+
 Prioritized connectors (initial candidates: Gmail, Google Calendar, Drive, GitHub); MCP-compatible integration boundary; triggers, schedules, conditions, workflow history, retries, and approval policies.
 
 ### QND 0.7 — Knowledge system
+
 Document ingestion; text extraction; metadata; full-text search; source-grounded retrieval; later semantic indexing and knowledge graph.
 
 ### QND 1.0 — Multi-client product
+
 Web/Desktop clients; synchronization; offline conflict strategy; backup/restore; operational monitoring; security and performance hardening.
 
 Version numbers are milestones, not calendar promises. Do not start later milestones by bypassing unmet acceptance criteria in earlier ones.
 
 ## 7. Immediate execution order
 
-The next work must proceed in this order:
-
-1. **Preserve and inspect inputs:** inventory the four uploaded packages/files, verify archive checksums where available, inspect their contents, and identify reusable code, schemas, tests, and documentation. Treat credential material as sensitive and do not expose or commit it.
-2. **Repository audit:** inspect the full tree, Gradle configuration, manifest, workflows, tests, and current branch/commit. Record exact findings.
-3. **Gap analysis:** compare the existing Android prototype and any reusable Foundation package against the target domain model.
-4. **Architecture decision record:** settle local-first versus server-backed responsibilities, canonical schema, migration strategy, and API boundary based on evidence.
-5. **Implement QND 0.2 in small reviewable commits:** tests and CI with each meaningful increment.
-6. **Verify the installed-app path:** build a new APK, verify artifact checksum, and run automated tests; distinguish CI success from real-device validation.
+1. **Archive recovery and integrity:** completed for the seven ZIP packages; see the archive assessment and CI run.
+2. **Legacy code verification:** completed initial reruns (43/43, 61/61, 65/65) on the safe source export; this verifies local prototype tests, not production deployment.
+3. **Security remediation:** treat the public Owner Access secrets/state as compromised; rotate/revoke and remove sensitive artifacts from public distribution with history cleanup.
+4. **Project-boundary review:** use QND Master Library v1.1 and QND_RESEARCH_REGISTER_v0.1; preserve the explicit separation of QND, legacy Foundation, NQD-UCS, QCCE, and PAOOOO.
+5. **Charter and use-case review:** accept/revise CORE-001, select initial use cases/non-goals, authority level, users, data classes, and deployment boundary.
+6. **Requirements and evaluation:** define testable requirements and CH-01..CH-12; run a baseline before choosing implementation architecture.
+7. **Architecture and implementation:** only then select storage/API/runtime and implement small, tested increments. No direct reuse of legacy code without a component-level decision.
 
 Do not begin with decorative UI expansion, a large collection of mock screens, or premature agent orchestration. Build the data and execution foundation first.
 
@@ -192,9 +212,11 @@ Do not begin with decorative UI expansion, a large collection of mock screens, o
 
 ## 9. Current status and handover
 
-**Current milestone:** QND 0.2 — not yet started as an implementation milestone.  
-**Current product state:** early Android prototype; user has installed and opened it.  
-**Current next action:** inspect the uploaded Foundation/Owner packages and audit the full repository before deciding what to reuse or replace.
+**Current milestone:** QND 0.2 — archive recovery and legacy source verification completed; charter/use-case review is the active gate.  
+**Current product state:** early Android prototype plus recovered research/history library; no approved new-QND runtime architecture yet.  
+**Current verified evidence:** seven archives pass ZIP integrity; checksum manifests pass where present; legacy source tests rerun at 43/43, 61/61, and 65/65.  
+**Current project artifact:** [`docs/QND_0.2_CHARTER_AND_USE_CASE_GATE.md`](docs/QND_0.2_CHARTER_AND_USE_CASE_GATE.md) records a proposed UC-01, first-slice boundaries, and a candidate authority model; none are owner-approved.  
+**Current next action:** owner review of CORE-001 and the proposed UC-01/authority boundary; recover and map the authoritative CH-01..CH-12 definitions before selecting architecture.
 
 ### Session handover template
 
@@ -212,4 +234,8 @@ Update this section at the end of every substantial work session:
 
 ### Decision log
 
-- **2026-12-02:** Adopted a foundation-first roadmap. The Android prototype is retained as the first client; the target is a provider-neutral, local-first personal AI operating environment. QND 0.2 begins with archive inspection and repository audit, not a speculative rewrite.
+- **2026-12-02:** This continuity plan was created as a working proposal, not an approved product charter. The recovered QND Master Library v1.1 establishes that legacy Foundation 0.1.x is separate from the new QND track and may be reused only after independent review and an explicit decision.
+- **2026-12-02:** Seven uploaded archives and their available manifests were checked; legacy test suites were rerun. Findings are recorded in `docs/QND_0.2_ARCHIVE_RECOVERY_ASSESSMENT.md`.
+- **2026-12-02:** Public Owner Access secrets and signing/state artifacts are treated as compromised. Security remediation is a prerequisite to using that preinitialized owner state.
+- **2026-12-02:** The charter/use-case gate brief was added in commit `3b7765e6e5fc4f718890f4b9a0607e0fe5a02296`. A speculative Room implementation was kept separate and PR #3 was closed unmerged because architecture selection must follow owner review, requirements, and baseline evaluation.
+- **2026-12-02:** The closed Room experiment's GitHub Actions test run failed during compilation of a repository unit test (`kotlinx.coroutines.flow.first` unresolved); the APK build was skipped. This experiment is not part of the main branch and is not an accepted implementation. No successful QND 0.2 Android build is claimed.
