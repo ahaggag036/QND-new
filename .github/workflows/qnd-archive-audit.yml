@@ -22,6 +22,14 @@ jobs:
           python-version: "3.13"
       - name: Inventory and verify archives (read-only)
         run: python scripts/qnd_archive_audit.py
+      - name: Export safe source and documentation for review
+        run: python scripts/qnd_archive_export_safe.py
+      - name: Upload source review bundle (sensitive files excluded)
+        uses: actions/upload-artifact@v4
+        with:
+          name: qnd-source-review
+          path: audit-source-review/
+          if-no-files-found: error
       - name: Upload sanitized audit report
         uses: actions/upload-artifact@v4
         with:
