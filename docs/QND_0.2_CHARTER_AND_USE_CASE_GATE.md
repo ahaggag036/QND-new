@@ -123,3 +123,8 @@ The gate is complete only when:
 - architecture decisions are written only after the preceding items are stable.
 
 **Next implementation work after this gate:** translate the approved use case into a traceable requirements/test matrix, run the baseline, then select the smallest architecture that satisfies it.
+
+
+## 10. Companion requirements draft
+
+A draft requirements traceability matrix and six UC-01 acceptance scenarios are available in [`docs/QND_0.2_REQUIREMENTS_TRACEABILITY_DRAFT.md`](QND_0.2_REQUIREMENTS_TRACEABILITY_DRAFT.md). It uses QREQ identifiers for this working draft and does not invent or replace the authoritative CH-01..CH-12 definitions. Owner decisions, CH source recovery, and baseline thresholds remain blocking items.
