@@ -9,6 +9,14 @@ on:
       - "build.gradle.kts"
       - "settings.gradle.kts"
       - "gradle.properties"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/qnd-android-build.yml"
+      - "app/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle.properties"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +24,7 @@ permissions:
 
 jobs:
   android:
-    name: Build and verify APK
+    name: Build, test, and verify APK
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
@@ -59,13 +67,17 @@ jobs:
           sdkmanager --list_installed
           gradle --version
 
+      - name: Run unit tests
+        run: gradle --no-daemon --stacktrace testDebugUnitTest
+
       - name: Build debug APK
-        run: gradle --no-daemon --stacktrace clean assembleDebug
+        run: gradle --no-daemon --stacktrace assembleDebug
 
       - name: Verify APK
         run: |
           test -s app/build/outputs/apk/debug/app-debug.apk
           ls -lh app/build/outputs/apk/debug/app-debug.apk
+          sha256sum app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
