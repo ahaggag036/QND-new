@@ -1,0 +1,17 @@
+--- a/OWNER_ACCESS_GUIDE_AR.md
++++ b/OWNER_ACCESS_GUIDE_AR.md
+@@ -1,4 +1,4 @@
+-# دليل دخول المالك إلى QND Foundation 0.1.3
++# دليل دخول المالك إلى QND Foundation 0.1.3.post1
+ 
+ ## ما الذي تسلّمته؟
+ 
+@@ -41,7 +41,7 @@
+ ```sh
+ pkg install python unzip
+ unzip QND_OWNER_ACCESS_0.1.3.post1.zip
+-cd QND_OWNER_ACCESS_0.1.3
++cd QND_OWNER_ACCESS_0.1.3.post1
+ chmod +x QND_OWNER_CONSOLE.sh
+ ./QND_OWNER_CONSOLE.sh
+ ```

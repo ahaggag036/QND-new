@@ -1,0 +1,11 @@
+QND foundation prototype 0.1.2 — package verification
+Date: 2026-11-16
+Archive: qnd_foundation_prototype_0.1.2.zip
+SHA-256: 88138b750899944e5e3b215b708f8b1f30776a1781f762394eb4163b2ba32eaa
+ZIP integrity: PASS
+Manifest-listed file hashes: 15 verified before packaging
+Fresh extraction directory: /tmp/qnd-release-verify.cizYMI
+Extracted test run: 43/43 passed; 0 failed; 0 skipped
+Warnings policy: ResourceWarning treated as error
+Runtime environment: Python 3.13.5, SQLite 3.46.1, Linux-6.18.57-x86_64-with-glibc2.41
+External model/provider calls: none; local deterministic adapters only
