@@ -3,6 +3,12 @@ name: QND Android APK
 on:
   push:
     branches: [main]
+    paths:
+      - ".github/workflows/android-apk.yml"
+      - "app/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle.properties"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +21,7 @@ concurrency:
 jobs:
   build:
     name: Build and verify Android APK
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - name: Checkout
@@ -46,8 +52,11 @@ jobs:
           gradle --version
           sdkmanager --list_installed
 
+      - name: Generate reproducible Gradle Wrapper
+        run: gradle --no-daemon wrapper --gradle-version 8.9
+
       - name: Build debug APK
-        run: gradle --no-daemon --stacktrace assembleDebug
+        run: ./gradlew --no-daemon --stacktrace assembleDebug
 
       - name: Verify APK output
         run: |
