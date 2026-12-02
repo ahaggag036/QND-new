@@ -15,7 +15,7 @@ interface QndRecordDao {
     suspend fun upsert(record: QndRecordEntity)
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insertLegacy(records: List<QndRecordEntity>)
+    suspend fun insertLegacy(records: List<QndRecordEntity>): List<Long>
 
     @Query("UPDATE qnd_records SET done = :done, updatedAt = :updatedAt WHERE id = :id")
     suspend fun setDone(id: String, done: Boolean, updatedAt: Long)
