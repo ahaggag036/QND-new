@@ -49,7 +49,7 @@ def main():
                 if SENSITIVE.search(normalized):
                     skipped.append(name)
                     continue
-                if PurePosixPath(normalized).suffix.lower() not in ALLOWED or info.file_size > MAX_MEMBER:
+                if (PurePosixPath(normalized).suffix.lower() not in ALLOWED and not (PurePosixPath(normalized).suffix.lower() == ".zip" and "/tests/fixtures/" in "/" + normalized)) or info.file_size > MAX_MEMBER:
                     skipped.append(name)
                     continue
                 target = dest.joinpath(*PurePosixPath(normalized).parts)
