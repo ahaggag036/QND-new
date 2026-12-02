@@ -59,11 +59,8 @@ jobs:
           sdkmanager --list_installed
           gradle --version
 
-      - name: Generate Gradle Wrapper
-        run: gradle --no-daemon wrapper --gradle-version 8.9
-
       - name: Build debug APK
-        run: ./gradlew --no-daemon --stacktrace clean assembleDebug
+        run: gradle --no-daemon --stacktrace clean assembleDebug
 
       - name: Verify APK
         run: |
