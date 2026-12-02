@@ -1,9 +1,9 @@
 package com.qnd.universe.data.local
 
 import android.content.Context
+import androidx.room.withTransaction
 import org.json.JSONArray
 import org.json.JSONException
-import androidx.room.withTransaction
 
 /**
  * One-time, atomic migration from qnd_local_v1 SharedPreferences.
@@ -24,7 +24,12 @@ object LegacyPreferencesMigrator {
                 addAll(readRecords(preferences.getString("tasks", "[]"), QndRecordKind.TASK, now))
             }
 
-            database.records().insertLegacy(legacyRecords)
+            val insertedRowIds = database.records().insertLegacy(legacyRecords)
+            if (insertedRowIds.any { it == -1L }) {
+                throw IllegalStateException(
+                    "Legacy QND migration encountered duplicate record IDs; no migration marker was saved."
+                )
+            }
             database.migrations().markComplete(QndMigrationStateEntity(MIGRATION_ID, now))
         }
     }
@@ -33,7 +38,10 @@ object LegacyPreferencesMigrator {
         val array = try {
             JSONArray(raw ?: "[]")
         } catch (error: JSONException) {
-            throw IllegalStateException("Legacy QND data for $kind is not valid JSON; migration was not marked complete.", error)
+            throw IllegalStateException(
+                "Legacy QND data for $kind is not valid JSON; migration was not marked complete.",
+                error
+            )
         }
 
         return buildList {
