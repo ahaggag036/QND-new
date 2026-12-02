@@ -65,9 +65,18 @@ class QndRepositoryTest {
             snapshot.value = snapshot.value.filterNot { it.id == record.id } + record
         }
 
-        override suspend fun insertLegacy(records: List<QndRecordEntity>) {
+        override suspend fun insertLegacy(records: List<QndRecordEntity>): List<Long> {
             val knownIds = snapshot.value.map { it.id }.toSet()
-            snapshot.value = snapshot.value + records.filterNot { it.id in knownIds }
+            val inserted = mutableListOf<Long>()
+            records.forEachIndexed { index, record ->
+                if (record.id in knownIds) {
+                    inserted += -1L
+                } else {
+                    snapshot.value = snapshot.value + record
+                    inserted += (index + 1).toLong()
+                }
+            }
+            return inserted
         }
 
         override suspend fun setDone(id: String, done: Boolean, updatedAt: Long) {
