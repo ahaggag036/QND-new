@@ -1,0 +1,32 @@
+name: QND Archive Integrity Audit
+
+on:
+  push:
+    branches:
+      - qnd-0.2/archive-audit
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Inventory and verify archives (read-only)
+        run: python scripts/qnd_archive_audit.py
+      - name: Upload sanitized audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: qnd-archive-audit-report
+          path: |
+            qnd-archive-audit-report.md
+            qnd-archive-audit-report.json
+          if-no-files-found: error
