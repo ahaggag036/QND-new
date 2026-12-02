@@ -242,3 +242,14 @@ Update this section at the end of every substantial work session:
 - **2026-12-02:** The closed Room experiment's GitHub Actions test run failed during compilation of a repository unit test (`kotlinx.coroutines.flow.first` unresolved); the APK build was skipped. This experiment is not part of the main branch and is not an accepted implementation. No successful QND 0.2 Android build is claimed.
 
 - **2026-12-02:** Added a draft QND 0.2 requirements traceability matrix and six UC-01 acceptance scenarios on branch `qnd-0.2/requirements-traceability`. The draft distinguishes source commitments from UC-01 derivations, leaves scoring thresholds unset pending owner approval, and explicitly marks recovery of authoritative CH-01..CH-12 definitions as blocking. No implementation architecture was selected.
+
+# Session handover — 2026-12-02 (continuation)
+
+- Repository state was re-read from GitHub before continuing.
+- PR #2 is open as Draft, head `qnd-0.2/archive-audit`, base `main`, head SHA `d82cbf5ee93da840cf0ef352109bf5cd0fe30781`. Its check-run `inspect` completed with conclusion `success`.
+- PR #4 is open as Draft, head `qnd-0.2/requirements-traceability`, base `qnd-0.2/archive-audit`, head SHA `40d883963a5290cae31ede5a99a3289ac963c493`, and GitHub reports it mergeable. Its `Gitar` check-run completed with conclusion `success`. PR #4 changes exactly the master plan, charter/use-case gate, and requirements traceability draft.
+- The authoritative archive `QND_MASTER_LIBRARY_v1.1_2026-11-26.zip` is present at the repository root on `qnd-0.2/archive-audit` (144,872 bytes). The earlier archive audit records ZIP integrity and 37/37 manifest entries passing. In this continuation, repository metadata and the assessment were inspected, but the binary archive itself was not extracted; therefore CH-01..CH-12 verbatim definitions remain unrecovered in the current working documents.
+- The assessment confirms CORE-001 is marked `RESEARCH / PROPOSAL — REVIEW REQUIRED`; do not treat it as approved. The candidate UC-01, A0–A3 authority vocabulary, first-slice exclusions, and numerical baseline thresholds also remain owner decisions.
+- No code, build, APK, runtime test, or architecture decision was produced in this continuation.
+
+**Next exact action:** obtain an extractable copy of the Master Library archive in a runtime that can read ZIP binaries; extract and locate the authoritative CORE-001 and CH-01..CH-12 source passages; preserve each definition verbatim with path/section provenance; then create the CH-to-QREQ/scenario mapping and update this plan. Do not substitute inferred test names or paraphrases for the authoritative definitions.
