@@ -22,5 +22,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
       - name: Runner smoke check
         run: java -version
