@@ -192,9 +192,12 @@ Do not begin with decorative UI expansion, a large collection of mock screens, o
 
 ## 9. Current status and handover
 
-**Current milestone:** QND 0.2 — not yet started as an implementation milestone.  
+**Current milestone:** QND 0.2 — repository audit started; implementation has not started.  
 **Current product state:** early Android prototype; user has installed and opened it.  
-**Current next action:** inspect the uploaded Foundation/Owner packages and audit the full repository before deciding what to reuse or replace.
+**Verified audit record:** [`docs/QND_0.2_REPOSITORY_AUDIT.md`](docs/QND_0.2_REPOSITORY_AUDIT.md), committed on branch `qnd-0.2/repository-audit` at `0f90d09d72662145e0aeb76d08c01b7c34b388e5`.  
+**Repository audit result:** the tracked tree contains only the Android prototype and two workflows; no backend, database, migration, tests, Gradle wrapper, or Python owner console source is present. The Android milestone document mentions a Python/SQLite owner console, so the owner archive is a critical evidence source.  
+**Blocker:** the four uploaded Foundation/Owner files are recorded in the conversation but are not present in the active execution filesystem and the uploaded-file search returned no indexed contents. Their ZIP integrity, checksums, and contents remain unverified. No assumptions about their contents are permitted.  
+**Current next action:** make the uploaded archives and checksum/credential files accessible to the execution environment; verify and inspect them in isolation, then complete the gap analysis and architecture decision before implementation.
 
 ### Session handover template
 
