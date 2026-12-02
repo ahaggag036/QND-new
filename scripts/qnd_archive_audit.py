@@ -33,6 +33,9 @@ def verify_entries(zf: zipfile.ZipFile, expected: dict[str, str]):
     names = [i.filename.replace("\\", "/") for i in zf.infolist()]
     checks = []
     for rel, digest in expected.items():
+        rel = rel.replace("\\\\", "/")
+        while rel.startswith("./"):
+            rel = rel[2:]
         matches = [n for n in names if n == rel or n.endswith("/" + rel)]
         if len(matches) != 1:
             checks.append({"path": rel, "status": "MISSING_OR_AMBIGUOUS"})
