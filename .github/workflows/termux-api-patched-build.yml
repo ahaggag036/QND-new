@@ -35,35 +35,40 @@ jobs:
           s = p.read_text()
           replacements = [
               (
-                  '    private static final Pattern EXTRA_INT = Pattern.compile("--ei +([^ ]+) +(-?[0-9]+)");',
-                  '    private static final Pattern EXTRA_INT = Pattern.compile("--ei +([^ ]+) +(-?[0-9]+)");\\n    private static final Pattern EXTRA_LONG = Pattern.compile("--el +([^ ]+) +(-?[0-9]+)");'
+                  """    private static final Pattern EXTRA_INT = Pattern.compile("--ei +([^ ]+) +(-?[0-9]+)");""",
+                  """    private static final Pattern EXTRA_INT = Pattern.compile("--ei +([^ ]+) +(-?[0-9]+)");
+              private static final Pattern EXTRA_LONG = Pattern.compile("--el +([^ ]+) +(-?[0-9]+)");"""
               ),
               (
-                  '                                HashMap<String, Integer> intExtras = new HashMap<>();',
-                  '                                HashMap<String, Integer> intExtras = new HashMap<>();\\n                                HashMap<String, Long> longExtras = new HashMap<>();'
+                  """                                HashMap<String, Integer> intExtras = new HashMap<>();""",
+                  """                                HashMap<String, Integer> intExtras = new HashMap<>();
+                                HashMap<String, Long> longExtras = new HashMap<>();"""
               ),
               (
-                  '                                m = EXTRA_FLOAT.matcher(cmdline);',
-                  '''                                m = EXTRA_LONG.matcher(cmdline);
-                                  while (m.find()) {
-                                      try {
-                                          longExtras.put(m.group(1), Long.parseLong(Objects.requireNonNull(m.group(2))));
-                                      }
-                                      catch (NumberFormatException e) {
-                                          String msg = "Invalid long extra: " + m.group(0) + "\\n";
-                                          Logger.logInfo(LOG_TAG, msg);
-                                          out.write(msg);
-                                          err = true;
-                                          break;
-                                      }
-                                  }
-                                  cmdline = m.replaceAll("");
+                  """                                m = EXTRA_FLOAT.matcher(cmdline);""",
+                  """                                m = EXTRA_LONG.matcher(cmdline);
+                                while (m.find()) {
+                                    try {
+                                        longExtras.put(m.group(1), Long.parseLong(Objects.requireNonNull(m.group(2))));
+                                    }
+                                    catch (NumberFormatException e) {
+                                        String msg = "Invalid long extra: " + m.group(0) + "\\n";
+                                        Logger.logInfo(LOG_TAG, msg);
+                                        out.write(msg);
+                                        err = true;
+                                        break;
+                                    }
+                                }
+                                cmdline = m.replaceAll("");
 
-                                  m = EXTRA_FLOAT.matcher(cmdline);'''
+                                m = EXTRA_FLOAT.matcher(cmdline);"""
               ),
               (
-                  '                                for (Map.Entry<String, Boolean> e : booleanExtras.entrySet()) {',
-                  '                                for (Map.Entry<String, Long> e : longExtras.entrySet()) {\\n                                    intent.putExtra(e.getKey(), e.getValue());\\n                                }\\n                                for (Map.Entry<String, Boolean> e : booleanExtras.entrySet()) {'
+                  """                                for (Map.Entry<String, Boolean> e : booleanExtras.entrySet()) {""",
+                  """                                for (Map.Entry<String, Long> e : longExtras.entrySet()) {
+                                    intent.putExtra(e.getKey(), e.getValue());
+                                }
+                                for (Map.Entry<String, Boolean> e : booleanExtras.entrySet()) {"""
               )
           ]
           for old, new in replacements:
