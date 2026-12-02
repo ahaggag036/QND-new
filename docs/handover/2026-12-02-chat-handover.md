@@ -82,5 +82,5 @@ Only after source recovery and comparative evidence:
 - Repository: https://github.com/ahaggag036/QND-new
 - Branch: `qnd/continuity-2026-12-02-workspace-research`
 - Base: `main`
-- The continuity files are being committed on this branch for review.
-- No PR has been opened by this handover step yet.
+- Draft PR #5 is open against `main`: https://github.com/ahaggag036/QND-new/pull/5.
+- PR #5 is unmerged and must remain subject to review; its mergeability was reported as false at creation, so inspect checks/conflicts before any merge.
