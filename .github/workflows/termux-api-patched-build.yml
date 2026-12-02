@@ -35,18 +35,18 @@ jobs:
           s = p.read_text()
           replacements = [
               (
-                  """    private static final Pattern EXTRA_INT = Pattern.compile("--ei +([^ ]+) +(-?[0-9]+)");""",
-                  """    private static final Pattern EXTRA_INT = Pattern.compile("--ei +([^ ]+) +(-?[0-9]+)");
-              private static final Pattern EXTRA_LONG = Pattern.compile("--el +([^ ]+) +(-?[0-9]+)");"""
+                  \"\"\"    private static final Pattern EXTRA_INT = Pattern.compile("--ei +([^ ]+) +(-?[0-9]+)");\"\"\",
+                  \"\"\"    private static final Pattern EXTRA_INT = Pattern.compile("--ei +([^ ]+) +(-?[0-9]+)");
+              private static final Pattern EXTRA_LONG = Pattern.compile("--el +([^ ]+) +(-?[0-9]+)");\"\"\"
               ),
               (
-                  """                                HashMap<String, Integer> intExtras = new HashMap<>();""",
-                  """                                HashMap<String, Integer> intExtras = new HashMap<>();
-                                HashMap<String, Long> longExtras = new HashMap<>();"""
+                  \"\"\"                                HashMap<String, Integer> intExtras = new HashMap<>();\"\"\",
+                  \"\"\"                                HashMap<String, Integer> intExtras = new HashMap<>();
+                                HashMap<String, Long> longExtras = new HashMap<>();\"\"\"
               ),
               (
-                  """                                m = EXTRA_FLOAT.matcher(cmdline);""",
-                  """                                m = EXTRA_LONG.matcher(cmdline);
+                  \"\"\"                                m = EXTRA_FLOAT.matcher(cmdline);\"\"\",
+                  \"\"\"                                m = EXTRA_LONG.matcher(cmdline);
                                 while (m.find()) {
                                     try {
                                         longExtras.put(m.group(1), Long.parseLong(Objects.requireNonNull(m.group(2))));
@@ -61,14 +61,14 @@ jobs:
                                 }
                                 cmdline = m.replaceAll("");
 
-                                m = EXTRA_FLOAT.matcher(cmdline);"""
+                                m = EXTRA_FLOAT.matcher(cmdline);\"\"\"
               ),
               (
-                  """                                for (Map.Entry<String, Boolean> e : booleanExtras.entrySet()) {""",
-                  """                                for (Map.Entry<String, Long> e : longExtras.entrySet()) {
+                  \"\"\"                                for (Map.Entry<String, Boolean> e : booleanExtras.entrySet()) {\"\"\",
+                  \"\"\"                                for (Map.Entry<String, Long> e : longExtras.entrySet()) {
                                     intent.putExtra(e.getKey(), e.getValue());
                                 }
-                                for (Map.Entry<String, Boolean> e : booleanExtras.entrySet()) {"""
+                                for (Map.Entry<String, Boolean> e : booleanExtras.entrySet()) {\"\"\"
               )
           ]
           for old, new in replacements:
@@ -119,3 +119,5 @@ jobs:
             termux-api/apk-sha256.txt
           if-no-files-found: error
           retention-days: 14
+
+# Trigger note: this workflow intentionally watches its own file so a controlled commit can launch a fresh build.
