@@ -213,3 +213,25 @@ Update this section at the end of every substantial work session:
 ### Decision log
 
 - **2026-12-02:** Adopted a foundation-first roadmap. The Android prototype is retained as the first client; the target is a provider-neutral, local-first personal AI operating environment. QND 0.2 begins with archive inspection and repository audit, not a speculative rewrite.
+
+
+## 10. External AI workspace research and chat continuity — 2026-12-02
+
+A separate research session was conducted while the owner prepared source files for upload. It focused on integrated AI workspaces and their relevance to QND.
+
+**Canonical session records (research only; not approved architecture):**
+- Full available user-visible transcript: `docs/research/2026-12-02-workspace-research-chat-transcript.md`
+- Structured findings, provenance, caveats, and non-decisions: `docs/research/2026-12-02-workspace-research-findings.md`
+- Next-chat handover and execution workflow: `docs/handover/2026-12-02-chat-handover.md`
+
+**Research candidates:** SII-Holos/Synergy, istota-project/Istota, zai-org/Synapse, HOROAI/horo-memory, richarvey/OmniMem, UseAgent, and an unverified OpenRecall lead. No candidate was selected, adopted, installed, built, benchmarked, or integrated.
+
+**Preliminary research hypothesis (not an approved decision):** QND should own canonical records, evidence provenance, decisions, and lifecycle state independently of replaceable agent runtimes. Durable state should survive ephemeral compute; derived indexes should be rebuildable; permissions should be explicit and revocable; improvement promotion should require human approval and independent evaluation.
+
+**Evidence boundary:** repository README and selected documentation were fetched through the GitHub integration. No source-level implementation audit, live deployment, recovery test, security test, or comparative benchmark was performed. OpenRecall was not verified in this session.
+
+**Transcript fidelity:** the companion transcript preserves the user-visible messages and assistant replies available in the chat context, but is not a raw ChatGPT export. Hidden system/developer messages, tool payloads, intermediate tool outputs, and platform “Skipped” placeholders are not reproduced. Do not claim byte-for-byte capture of the entire platform conversation.
+
+**Repository preservation branch:** `qnd/continuity-2026-12-02-workspace-research`, based on `main`. Draft PR #5 is open against `main`: https://github.com/ahaggag036/QND-new/pull/5. It is unmerged; mergeability was false at PR creation and must be rechecked before any merge.
+
+**Exact next action:** continue from `docs/handover/2026-12-02-chat-handover.md`. Restore CORE-001 and CH-01..CH-12 verbatim from the original QND library before converting research hypotheses into requirements or architecture decisions. Then conduct a source-level comparative audit using one fixed workload.
