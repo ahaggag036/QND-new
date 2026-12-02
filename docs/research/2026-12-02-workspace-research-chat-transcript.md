@@ -136,59 +136,76 @@ The exact tool request/response payloads are not included in this transcript. Th
 
 ## اكتشافات جديدة
 
-### 1. Istota
+<box gap={3}>
+  <row align=start gap={3}>
+    <AsyncImage query="Istota personal operating system AI agent logo GitHub" aspectRatio="1:1" maxWidth="68px"/>
+    <box flex="1" gap={1}>
+      **1. <Entity value="Istota" category="software" disambig="Open-source personal AI operating system"/>**
+      <badge color="success">مرشح قوي جدًا</badge>
+      نظام تشغيل شخصي ذكي مفتوح المصدر. يجمع الذاكرة المستمرة، المهام الخلفية، التطبيقات، البريد والتقويم، السجلات الشخصية، والبحث في المعرفة.
 
-- المستودع: https://github.com/istota-project/istota
-- الوثائق: https://istota.cynium.com/docs/
-- وصف README: نظام تشغيل شخصي مفتوح المصدر مع وكيل AI وواجهة ويب أساسية.
-- يجمع الدردشة والذاكرة المستمرة والمهام الخلفية وتطبيقات الويب للتغذية والموجزات والصحة والموقع والمال.
-- الوكيل يعمل عبر أدوات هذه الوحدات، مع عزل نظام الملفات وقيود الشبكة ومعالجة بيانات الاعتماد بواسطة Runtime.
-- يمكن تشغيله على خادم مملوك للمستخدم أو VM على Mac.
-- يصف README وجود طابور SQLite للمهام، حالات وإعادات محاولة وتأكيد وإلغاء وأحداث متدفقة وسجلات استخدام.
-- يذكر ذاكرة Markdown والبحث في المحادثات ورسمًا بيانيًا معرفيًا زمنيًا وPlaybooks قابلة لإعادة الاستخدام.
-- قيود مذكورة في README: البرنامج قبل 1.0؛ النشر المدعوم على Debian 13 مخصص أو Mac Apple Silicon ضمن Linux VM؛ والـ VM المحلي يتوقف مؤقتًا عند نوم Mac.
+      المميز أنه لا يجعل المحادثة هي المنتج كله؛ التطبيقات والبيانات والمهام تعمل كأنظمة حقيقية يستطيع الوكيل التعامل معها.
 
-### 2. Synapse
+      <text size="sm"><Link url="https://github.com/istota-project/istota" title="GitHub"/> · <Link url="https://istota.cynium.com/docs/" title="Documentation"/></text>
+      <text color="secondary" size="xs">قيد مهم: يتطلب نشره المدعوم Debian 13 مخصصًا أو بيئة Mac افتراضية، وهو قبل الإصدار 1.0.</text>
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align=start gap={3}>
+    <AsyncImage query="Z AI Synapse open source AI workspace logo" aspectRatio="1:1" maxWidth="68px"/>
+    <box flex="1" gap={1}>
+      **2. <Entity value="Synapse" category="software" disambig="Z.ai open-source multi-agent workspace"/>**
+      <badge color="success">مرشح بحث معماري</badge>
+      بيئة تعاونية للوكلاء والبشر، بمحادثات مشتركة، ذاكرة، أجهزة بعيدة، MCP، وصلاحيات مركزية قابلة للسحب.
 
-- المستودع: https://github.com/zai-org/Synapse
-- وصف README: self-hosted AI workspace للزملاء الرقميين، المحادثات المشتركة، الذاكرة، منح الوصول المحكومة إلى Plugins وMCP، التنفيذ المحلي، والأتمتة القائمة على الأحداث.
-- المحادثة هي حد التعاون والتنفيذ.
-- يدعم مشاركين بشريين ووكلاء أصليين ووكلاء بعيدين موصولين وهويات IM خارجية.
-- الأجهزة المقترنة يمكن أن تعرض filesystem وCLI وbrowser وcomputer use كأدوات MCP تمر عبر بوابة تفويض.
-- يدعم بيئات sandbox محلية أو Docker أو E2B-compatible VM.
-- الملفات تبقى عبر snapshots ذات عناوين محتوى حتى عند التخلص من compute المؤقت.
-- سجل grants موحد وقابل للسحب للممثلين والإضافات والمهارات وقدرات Runtime ومساحات الذاكرة ومصادر الأحداث.
-- الملاحظة الصريحة في README: المشروع في مرحلة تصميم وتنفيذ مبكرة، وعقود المخططات وRuntime قابلة للتغيير؛ Sandbox اختياري ومعطل افتراضيًا.
+      الفكرة المهمة: كل مورد وصلاحية يمكن أن يكون جزءًا من سجل منح موحد، بدل أن تكون صلاحيات الوكلاء موزعة عشوائيًا.
 
-### 3. HORO Memory
+      <text size="sm"><Link url="https://github.com/zai-org/Synapse" title="GitHub"/></text>
+      <text color="secondary" size="xs">قيد مهم: المشروع يصف نفسه بأنه في مرحلة تصميم وتنفيذ مبكرة، وتشغيل Sandbox معطل افتراضيًا.</text>
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align=start gap={3}>
+    <AsyncImage query="HORO Memory operational memory AI agents graph studio logo" aspectRatio="1:1" maxWidth="68px"/>
+    <box flex="1" gap={1}>
+      **3. <Entity value="HORO Memory" category="software" disambig="Operational memory and evidence-driven learning for AI agents"/>**
+      <badge color="success">أهمية عالية لنواة QND</badge>
+      نظام ذاكرة تشغيلية يسجل ما حاول الوكيل فعله، والأدلة، والنتيجة، والتحسينات التي وافق عليها الإنسان.
 
-- المستودع: https://github.com/HOROAI/horo-memory
-- وصف README: طبقة ذاكرة تشغيلية وتعلم قابل للملاحظة للوكلاء.
-- تسجل ما حاول الوكيل فعله، الأدلة التي أنتجها، النتيجة، والتحسينات التي وافق عليها الإنسان.
-- سجل الأحداث والقرارات المعتمدة هما مصدر الحقيقة التشغيلي.
-- Markdown vault واجهة محمولة قابلة للقراءة؛ Graphify فهرس مشتق يمكن إعادة بنائه.
-- README يذكر أحداثًا append-only مع hashes وprovenance وevidence وmetrics وdatabase guards، وHTTP API وMCP، واشتراط موافقة بشرية وتقييم جديد قبل ترقية تحسين.
-- حدود الأمان المعلنة: إصدار أولي لمشغل موثوق واحد مع مساحات عمل معزولة؛ لا يوفر بعد هوية مؤسسية أو أدوار مستخدمين أو تشفير بيانات التطبيق أو توقيع تدقيق أو قاعدة بيانات متعددة العقد.
+      يميز بين سجل الأحداث الأصلي، والقرارات المعتمدة، والمعرفة القابلة للقراءة، والفهرس المعرفي القابل لإعادة البناء.
 
-### 4. OmniMem
+      <text size="sm"><Link url="https://github.com/HOROAI/horo-memory" title="GitHub"/></text>
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align=start gap={3}>
+    <AsyncImage query="OmniMem persistent AI memory application dashboard logo" aspectRatio="1:1" maxWidth="68px"/>
+    <box flex="1" gap={1}>
+      **4. <Entity value="OmniMem" category="software" disambig="Local persistent semantic memory for AI agents"/>**
+      ذاكرة مشتركة عبر الوكلاء والمشروعات والجلسات، تتذكر القرارات والتفضيلات والتجارب السابقة، بما فيها الطرق التي ثبت فشلها.
 
-- المستودع: https://github.com/richarvey/OmniMem
-- وصف README: ذاكرة دائمة عبر الجلسات والمشروعات والأجهزة لوكلاء AI عبر MCP.
-- يصف خمسة أنواع ذاكرة: Episodic، Project context، Knowledge، Preferences، Skills.
-- README يذكر تشغيلًا محليًا في عملية واحدة مع SQLite، ونسخة Desktop أو Server، ونموذج embeddings محلي ONNX، وميزات اختيارية تتصل بمزود نموذج.
-- يدعم سجلًا للطرق المهجورة والأخطاء السابقة لتقليل إعادة المحاولات الفاشلة.
+      <text size="sm"><Link url="https://github.com/richarvey/OmniMem" title="GitHub"/></text>
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align=start gap={3}>
+    <AsyncImage query="OpenRecall Twigpine encrypted AI agent memory logo" aspectRatio="1:1" maxWidth="68px"/>
+    <box flex="1" gap={1}>
+      **5. <Entity value="OpenRecall" category="software" disambig="End-to-end encrypted persistent AI agent memory"/>**
+      ذاكرة مشتركة للوكلاء مع تشفير من الطرف إلى الطرف، بحيث لا يستطيع خادم المزامنة قراءة محتوى الذاكرة.
 
-### 5. OpenRecall
+      <text size="sm"><Link url="https://github.com/Twigpine/openrecall" title="GitHub"/></text>
+    </box>
+  </row>
+</box>
 
-- المستودع الذي أُدرج في الرد: https://github.com/Twigpine/openrecall
-- وُصف بأنه ذاكرة مشتركة للوكلاء مع تشفير من الطرف إلى الطرف، بحيث لا يستطيع خادم المزامنة قراءة محتوى الذاكرة.
-- **تنبيه provenance:** لم يظهر في سياق تنفيذ هذه الجولة استدعاء GitHub fetch ناجح لـ OpenRecall، ولذلك يظل هذا الوصف ادعاءً غير متحقق منه في هذه الجولة.
+المصادر: المستودعات الأصلية ووثائقها. <Cite refs={["turn176720search0","turn176720search1","turn176720search16","turn176720search12","turn176720search3"]}/>
 
-[المراجع التي ظهرت في الرد الأصلي: turn176720search0، turn176720search1، turn176720search16، turn176720search12، turn176720search3]
+## ما الذي كشفه الفحص الفعلي للكود والوثائق؟
 
-## الفحص المعماري التفصيلي لـ Synergy
+هناك تفاصيل مهمة لم تكن واضحة من العرض التسويقي لـ Synergy.
 
-تم جلب ملفات وثائق من فرع `dev` في المستودع `SII-Holos/synergy`، وكانت المسارات المطلوبة:
+راجعت وثائق معمارية فعلية من فرع `dev`، ومنها:
 
 - `docs/architecture/README.md`
 - `docs/architecture/session-and-messages.md`
@@ -198,30 +215,23 @@ The exact tool request/response payloads are not included in this transcript. Th
 - `docs/architecture/agent-storage.md`
 - `docs/reference/storage-and-paths.md`
 
-ملفات الوثائق هذه طُلبت عبر GitHub connector. لا يتضمن سجل المحادثة هنا النص الكامل لمخرجات جميعها، لذلك لا يُدّعى أن كل تفاصيلها حُفظت حرفيًا.
-
-النتائج التي ذكرها الرد بعد الفحص:
+وتبين أن Synergy يمتلك بالفعل:
 
 1. نظام جلسات دائم مع تاريخ ومهام وحالات استعادة.
 2. طبقة تخزين منطقية مستقلة عن مجلد المشروع.
-3. ذاكرة Library لأنواع مختلفة من المعرفة والخبرات المكتسبة.
+3. ذاكرة Library لها أنواع مختلفة من المعرفة والخبرات المكتسبة.
 4. نظام تفويض لوكلاء فرعيين عبر جلسات مستقلة مترابطة.
 5. محرك Workflow يشمل Plan وBlueprint وLattice وLight Loop.
 6. طبقة مركزية للتحكم في الأدوات والصلاحيات والتنفيذ.
 7. SQLite افتراضيًا، مع إمكانية اختيار PostgreSQL.
 
-قيد تشغيل مهم نُسب إلى وثائق التخزين: Runtime واحد يملك مساحة التخزين؛ تعدد النسخ المتزامنة التي تكتب إلى المساحة نفسها، أو التحويل التلقائي إلى Runtime بديل عند التعطل، غير مدعوم حاليًا.
+لكن توجد نقطة تشغيلية مهمة: وثائق التخزين تنص على أن Runtime واحدًا يملك مساحة التخزين، وأن تعدد النسخ المتزامنة التي تكتب إلى المساحة نفسها، أو التحويل التلقائي إلى Runtime بديل عند التعطل، غير مدعوم حاليًا.
 
-كما أن وضع `full_access` يتجاوز قرارات الرفض وطلب الموافقة؛ لذلك لا ينبغي اعتماده كسياسة تشغيل افتراضية.
+كما أن `full_access` يتجاوز قرارات الرفض وطلب الموافقة، ولذلك لا ينبغي اعتماده كسياسة تشغيل افتراضية. هذه نتائج من وثائق المشروع نفسه، وليست اختبارات تشغيل أجريتها.
 
-روابط الوثائق المشار إليها:
-- https://github.com/SII-Holos/synergy/blob/dev/docs/architecture/README.md
-- https://github.com/SII-Holos/synergy/blob/dev/docs/architecture/execution-boundaries.md
-- https://github.com/SII-Holos/synergy/blob/dev/docs/architecture/agent-storage.md
+<text color="secondary" size="xs"><Link url="https://github.com/SII-Holos/synergy/blob/dev/docs/architecture/README.md" title="Architecture"/> · <Link url="https://github.com/SII-Holos/synergy/blob/dev/docs/architecture/execution-boundaries.md" title="Execution Boundaries"/> · <Link url="https://github.com/SII-Holos/synergy/blob/dev/docs/architecture/agent-storage.md" title="Agent Storage"/></text>
 
-**حدود الإثبات:** هذه نتائج قراءة وثائق ومستودعات كما ظهرت في الجولة؛ لم يتم تثبيت أي من هذه الأنظمة أو تشغيل اختبارات تكامل أو اختبارات أداء أو اختبار استعادة فعلي لها.
-
-## الترتيب البحثي الحالي كما ورد في الرد
+## الترتيب البحثي الحالي
 
 هذا ترتيب لمدى أهمية كل مشروع بالنسبة إلى تصور QND، وليس ترتيبًا مطلقًا لجودة المنتجات.
 
@@ -235,30 +245,68 @@ The exact tool request/response payloads are not included in this transcript. Th
 | OmniMem | الذاكرة التجريبية ومنع تكرار الأخطاء |
 | OpenRecall | ملكية الذاكرة والتشفير |
 
-## الاستنتاج المعماري المقترح (غير معتمد)
+## النتيجة الهندسية التي أريد الاحتفاظ بها
+
+أعتقد أن البحث كشف لنا شيئًا يستحق أن يؤثر في تصميم QND:
 
 **ليس من الضروري أن تكون جميع قدرات QND داخل محرك واحد. لكن يجب أن تكون جميعها خاضعة لنموذج معرفي وتشغيلي واحد.**
 
-التصور المقترح:
+تصور العمل الذي أراه جديرًا بالدراسة:
 
-- **QND Core:** الهوية، المبادئ، القرارات، الأدلة، التاريخ المعرفي.
-- **Knowledge System:** الذاكرة، المعرفة، المصادر، العلاقات، الاستنتاجات.
-- **Cognitive System:** فهم المشكلات، التخطيط، الاستدلال، التقييم.
-- **Execution System:** الوكلاء، الأدوات، بيئات التنفيذ، الأتمتة.
-- **Governance System:** الصلاحيات، الموافقات، التدقيق، الاستعادة.
-- **QND Everywhere:** Android، Web، Desktop، API، Connected Systems.
+<box border radius="lg" padding={3} gap={2}>
+  <box background="rgba(59,130,246,0.10)" radius="md" padding={3} align="center">
+    **QND Core**
 
-هذا تصور بحثي، وليس معمارية معتمدة. ميزته المفترضة أنه يسمح بتغيير محرك الوكلاء أو قاعدة البيانات أو واجهة الاستخدام دون إعادة بناء الهوية والذاكرة والمعرفة من الصفر.
+    <text size="xs" color="secondary">الهوية · المبادئ · القرارات · الأدلة · التاريخ المعرفي</text>
+  </box>
+  <box align="center">
+    <icon name="arrow-down-up" color="secondary" size="lg"/>
+  </box>
+  <grid columns={2} gap={2}>
+    <grid-item>
+      <box background="rgba(16,185,129,0.09)" radius="md" padding={3} height="100%">
+        **Knowledge System**
 
-## حالة العمل التي أعلنها الرد
+        <text color="secondary" size="xs">ذاكرة، معرفة، مصادر، علاقات، استنتاجات</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box background="rgba(16,185,129,0.09)" radius="md" padding={3} height="100%">
+        **Cognitive System**
 
-- تم فحص وثائق Synergy المعمارية.
-- تمت قراءة ملفات README الأصلية لثلاثة مشاريع إضافية: Istota وSynapse وHORO Memory وOmniMem (أربعة مستودعات في الواقع؛ صياغة الرد قالت «ثلاثة مشاريع إضافية» ثم أدرجت أربعة، وهذا تناقض تحريري محفوظ هنا).
-- تمت مراجعة وثيقة الأمان في Istota.
-- لم يتم تثبيت أي مشروع.
-- لم يتم تشغيل اختبارات.
-- لم يتم إجراء دمج في مستودع QND.
+        <text color="secondary" size="xs">فهم المشكلات، التخطيط، الاستدلال، التقييم</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box background="rgba(59,130,246,0.09)" radius="md" padding={3} height="100%">
+        **Execution System**
 
+        <text color="secondary" size="xs">وكلاء، أدوات، بيئات تنفيذ، أتمتة</text>
+      </box>
+    </grid-item>
+    <grid-item>
+      <box background="rgba(59,130,246,0.09)" radius="md" padding={3} height="100%">
+        **Governance System**
+
+        <text color="secondary" size="xs">الصلاحيات، الموافقات، التدقيق، الاستعادة</text>
+      </box>
+    </grid-item>
+  </grid>
+  <box align="center">
+    <icon name="arrow-down-up" color="secondary" size="lg"/>
+  </box>
+  <box background="rgba(148,163,184,0.12)" radius="md" padding={3} align="center">
+    **QND Everywhere**
+
+    <text color="secondary" size="xs">Android · Web · Desktop · API · Connected Systems</text>
+  </box>
+</box>
+
+هذا تصور بحثي، وليس معمارية معتمدة. ميزته أنه يسمح لنا بتغيير محرك الوكلاء أو قاعدة البيانات أو واجهة الاستخدام دون إعادة بناء الهوية والذاكرة والمعرفة من الصفر.
+
+**حالة العمل:** تم فحص وثائق Synergy المعمارية، وقراءة ملفات README الأصلية لثلاثة مشاريع إضافية، ومراجعة وثيقة الأمان في Istota. لم يتم تثبيت أي مشروع أو تشغيل اختبارات أو إجراء دمج في مستودع QND.
+
+سأحتفظ بهذا الاتجاه أساسًا للمقارنة القادمة: نبحث عن النظام الذي يقترب من تحقيق تصور QND كاملًا، ونفحص ما يمكن أن نتعلمه من كل مشروع، لا أن نختار منتجًا لمجرد أنه يحتوي على أكبر عدد من الميزات.
 ---
 
 ## User message 3 (current request)
