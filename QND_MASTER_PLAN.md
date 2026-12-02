@@ -85,10 +85,10 @@ Verified results:
 - Seven of seven ZIP archives passed integrity checks.
 - `qnd_foundation_prototype_0.1.2.zip`: outer SHA-256 matches its published manifest.
 - `QND_OWNER_ACCESS_0.1.3.zip`: 26/26 internal file hashes match.
-- `QND_OWNER_ACCESS_0.1.3_AIMLAPI_PATCH.zip`: 32/32 patch hashes match.
-- `QND_MASTER_LIBRARY_v1.1_2026-11-26.zip`: 37/37 library hashes match.
+- `QND_OWNER_ACCESS_0.1.3_AIMLAPI_PATCH.zip`: 32/32 patch-manifest entries match.
+- `QND_MASTER_LIBRARY_v1.1_2026-11-26.zip`: 37/37 library-manifest entries match.
 - `NQD_UCS_v0.1_bootstrap.zip`: 3/3 payload hashes match.
-- `PAOOOO_WT_GATE1_BOOTSTRAP_0.1.zip`: 5/5 manifest hashes match.
+- `PAOOOO_WT_GATE1_BOOTSTRAP_0.1.zip`: 5/5 manifest entries match.
 - Source tests were independently rerun: Foundation 0.1.2 = 43 passed; Owner Access 0.1.3 = 61 passed; Owner Access plus AIMLAPI patch = 65 passed. `compileall` passed for all three trees.
 
 ### Project identity and legacy boundary
@@ -162,28 +162,32 @@ Acceptance criteria:
 - security remediation is recorded and no credentials or signing keys remain in public source control.
 
 ### QND 0.3 — Unified foundation and projects
+
 Projects, entities, tasks, notes, files, relationships, tags, priorities, due dates, activity history, search, and stable APIs. Android must use the same domain rules as any future client.
 
 ### QND 0.4 — AI workspace and memory
+
 In-app conversation; provider-neutral model adapter; context retrieval from QND data; project-scoped memory; structured plans and proposed actions; review before writing consequential changes.
 
 ### QND 0.5 — Agents and execution
+
 Tool registry; scoped permissions; agent orchestration; observable runs; logs, errors, cancellation, and approval gates. First prove one end-to-end agent workflow before multiplying agent types.
 
 ### QND 0.6 — Integrations and automation
+
 Prioritized connectors (initial candidates: Gmail, Google Calendar, Drive, GitHub); MCP-compatible integration boundary; triggers, schedules, conditions, workflow history, retries, and approval policies.
 
 ### QND 0.7 — Knowledge system
+
 Document ingestion; text extraction; metadata; full-text search; source-grounded retrieval; later semantic indexing and knowledge graph.
 
 ### QND 1.0 — Multi-client product
+
 Web/Desktop clients; synchronization; offline conflict strategy; backup/restore; operational monitoring; security and performance hardening.
 
 Version numbers are milestones, not calendar promises. Do not start later milestones by bypassing unmet acceptance criteria in earlier ones.
 
 ## 7. Immediate execution order
-
-The next work must proceed in this order:
 
 1. **Archive recovery and integrity:** completed for the seven ZIP packages; see the archive assessment and CI run.
 2. **Legacy code verification:** completed initial reruns (43/43, 61/61, 65/65) on the safe source export; this verifies local prototype tests, not production deployment.
@@ -208,11 +212,11 @@ Do not begin with decorative UI expansion, a large collection of mock screens, o
 
 ## 9. Current status and handover
 
-**Current milestone:** QND 0.2 — archive recovery and legacy source verification completed; charter/use-case review is the next gate.  
+**Current milestone:** QND 0.2 — archive recovery and legacy source verification completed; charter/use-case review is the active gate.  
 **Current product state:** early Android prototype plus recovered research/history library; no approved new-QND runtime architecture yet.  
 **Current verified evidence:** seven archives pass ZIP integrity; checksum manifests pass where present; legacy source tests rerun at 43/43, 61/61, and 65/65.  
-**Current security blocker:** public Owner Access credential/state artifacts require rotation/revocation and removal from public distribution/history before reuse.  
-**Current next action:** review CORE-001 and decide the first QND use cases and authority boundary; do not copy the legacy runtime or implement remote access yet.
+**Current project artifact:** [`docs/QND_0.2_CHARTER_AND_USE_CASE_GATE.md`](docs/QND_0.2_CHARTER_AND_USE_CASE_GATE.md) records a proposed UC-01, first-slice boundaries, and a candidate authority model; none are owner-approved.  
+**Current next action:** owner review of CORE-001 and the proposed UC-01/authority boundary; recover and map the authoritative CH-01..CH-12 definitions before selecting architecture.
 
 ### Session handover template
 
@@ -233,3 +237,4 @@ Update this section at the end of every substantial work session:
 - **2026-12-02:** This continuity plan was created as a working proposal, not an approved product charter. The recovered QND Master Library v1.1 establishes that legacy Foundation 0.1.x is separate from the new QND track and may be reused only after independent review and an explicit decision.
 - **2026-12-02:** Seven uploaded archives and their available manifests were checked; legacy test suites were rerun. Findings are recorded in `docs/QND_0.2_ARCHIVE_RECOVERY_ASSESSMENT.md`.
 - **2026-12-02:** Public Owner Access secrets and signing/state artifacts are treated as compromised. Security remediation is a prerequisite to using that preinitialized owner state.
+- **2026-12-02:** The charter/use-case gate brief was added in commit `3b7765e6e5fc4f718890f4b9a0607e0fe5a02296`. A speculative Room implementation was kept separate and PR #3 was closed unmerged because architecture selection must follow owner review, requirements, and baseline evaluation.
